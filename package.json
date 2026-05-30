@@ -1,0 +1,22 @@
+{
+  "name": "htlc-atomic-swap",
+  "version": "1.0.0",
+  "description": "HTLC Atomic Swap service between simulated Bitcoin and Ethereum private chains",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node src/index.ts"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "ethers": "^6.9.0",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/uuid": "^9.0.7",
+    "typescript": "^5.3.0",
+    "ts-node": "^10.9.0"
+  }
+}

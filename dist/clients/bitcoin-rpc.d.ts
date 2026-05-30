@@ -1,0 +1,43 @@
+import { BitcoinTransaction, BitcoinBlock, RpcConfig, HtlcContract } from '../types';
+export declare class BitcoinRpcClient {
+    private config;
+    private client;
+    private currentBlockHeight;
+    private blocks;
+    private transactions;
+    private htlcContracts;
+    private balances;
+    private mempool;
+    private blockInterval;
+    private failureMode;
+    private failureRate;
+    private methodFailureOverride;
+    constructor(config: RpcConfig);
+    setFailureMode(mode: 'none' | 'timeout' | 'http503', rate?: number): void;
+    setMethodFailure(method: string, mode: 'none' | 'timeout' | 'http503'): void;
+    clearAllFailures(): void;
+    private simulateFailure;
+    connect(): Promise<void>;
+    disconnect(): Promise<void>;
+    private initGenesisState;
+    startBlockProduction(intervalMs?: number): void;
+    private produceBlock;
+    getBlockHeight(): Promise<number>;
+    getBlock(height: number): Promise<BitcoinBlock | null>;
+    getTransaction(txid: string): Promise<BitcoinTransaction | null>;
+    getBalance(address: string): Promise<number>;
+    createHtlcLock(sender: string, recipient: string, amount: number, hashLock: string, timelock: number): Promise<string>;
+    claimHtlc(txid: string, secret: string): Promise<string>;
+    refundHtlc(txid: string): Promise<string>;
+    checkTimelockExpired(hashLock: string): Promise<boolean>;
+    getHtlcContract(contractId: string): HtlcContract | undefined;
+    getHtlcContractByHashLock(hashLock: string): HtlcContract | undefined;
+    getAllHtlcContracts(): HtlcContract[];
+    getAllTransactions(): BitcoinTransaction[];
+    getMempool(): BitcoinTransaction[];
+    private findContractByHashLock;
+    private generateTxId;
+    private generateBlockHash;
+    private hashSecretInternal;
+}
+//# sourceMappingURL=bitcoin-rpc.d.ts.map

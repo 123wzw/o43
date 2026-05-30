@@ -1,0 +1,46 @@
+import { BitcoinRpcClient } from '../clients/bitcoin-rpc';
+import { EthereumRpcClient } from '../clients/ethereum-rpc';
+import { SwapAgreement, SwapRequest } from '../types';
+export declare class AtomicSwapOrchestrator {
+    static BITCOIN_LOCK_DURATION: number;
+    static ETHEREUM_LOCK_DURATION: number;
+    static REFUND_GRACE_PERIOD_BLOCKS: number;
+    static DEFAULT_MAX_RETRIES: number;
+    private bitcoinClient;
+    private ethereumClient;
+    private bitcoinListener;
+    private ethereumListener;
+    private bitcoinHtlc;
+    private ethereumHtlc;
+    private swaps;
+    private secretToSwap;
+    private hashLockToSwap;
+    private refundTimers;
+    private isRunning;
+    constructor(bitcoinClient: BitcoinRpcClient, ethereumClient: EthereumRpcClient);
+    start(): Promise<void>;
+    stop(): Promise<void>;
+    initiateSwap(request: SwapRequest, maxRetries?: number): Promise<SwapAgreement>;
+    private executeBitcoinLock;
+    private handleBitcoinEvent;
+    private handleEthereumEvent;
+    claimEthereumWithSecret(swapId: string, secret: string): Promise<string>;
+    private claimBitcoinWithSecret;
+    responderClaimBitcoin(swapId: string, secret: string): Promise<string>;
+    private startRefundMonitor;
+    private cancelRefundMonitor;
+    private checkAndRefund;
+    private validateRefundSafety;
+    manualRefundBitcoin(swapId: string): Promise<string>;
+    manualRefundEthereum(swapId: string): Promise<string>;
+    rollbackSwap(swapId: string, error: unknown): Promise<void>;
+    private retrySwap;
+    private calculateRetryDelay;
+    private sleep;
+    executeEthereumLock(swapId: string): Promise<void>;
+    getSwap(swapId: string): SwapAgreement | undefined;
+    getSwapByHashLock(hashLock: string): SwapAgreement | undefined;
+    getAllSwaps(): SwapAgreement[];
+    getSwapSecret(swapId: string): string | undefined;
+}
+//# sourceMappingURL=atomic-swap.d.ts.map

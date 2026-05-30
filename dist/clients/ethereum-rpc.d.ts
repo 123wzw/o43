@@ -1,0 +1,46 @@
+import { EthereumTransaction, EthereumBlock, EthereumRpcConfig, HtlcContract } from '../types';
+export declare class EthereumRpcClient {
+    private config;
+    private client;
+    private currentBlockNumber;
+    private blocks;
+    private transactions;
+    private htlcContracts;
+    private balances;
+    private pendingTransactions;
+    private blockInterval;
+    private rpcId;
+    private failureMode;
+    private failureRate;
+    private methodFailureOverride;
+    constructor(config: EthereumRpcConfig);
+    setFailureMode(mode: 'none' | 'timeout' | 'http503', rate?: number): void;
+    setMethodFailure(method: string, mode: 'none' | 'timeout' | 'http503'): void;
+    clearAllFailures(): void;
+    private simulateFailure;
+    connect(): Promise<void>;
+    disconnect(): Promise<void>;
+    private initGenesisState;
+    startBlockProduction(intervalMs?: number): void;
+    private produceBlock;
+    getBlockNumber(): Promise<number>;
+    getBlock(number: number): Promise<EthereumBlock | null>;
+    getTransactionByHash(txHash: string): Promise<EthereumTransaction | null>;
+    getBalance(address: string): Promise<string>;
+    createHtlcLock(from: string, to: string, value: string, hashLock: string, timelock: number): Promise<string>;
+    claimHtlc(txHash: string, secret: string): Promise<string>;
+    refundHtlc(txHash: string): Promise<string>;
+    checkTimelockExpired(hashLock: string): Promise<boolean>;
+    getHtlcContract(contractId: string): HtlcContract | undefined;
+    getHtlcContractByHashLock(hashLock: string): HtlcContract | undefined;
+    getAllHtlcContracts(): HtlcContract[];
+    getAllTransactions(): EthereumTransaction[];
+    getPendingTransactions(): EthereumTransaction[];
+    call(method: string, params: unknown[]): Promise<unknown>;
+    private findContractByHashLock;
+    private generateTxHash;
+    private generateContractAddress;
+    private generateBlockHash;
+    private hashSecretInternal;
+}
+//# sourceMappingURL=ethereum-rpc.d.ts.map
